@@ -40,8 +40,8 @@ cardinality as itself. The most natural proof is to use the identity function in
 To keep track of the two directions, write $`X = ℤ` and $`Y = ℤ`.
 We'll show that $`X` and $`Y` have the same size by providing four pieces of data.
 
-1. The function $`\operatorname{id}_X : X \to Y`, which maps each $`x \in X` to $`x`.
-2. The function $`\operatorname{id}_Y : Y \to X`, which maps each $`y \in Y` to $`y`.
+1. The function $`\operatorname{id}_X : X \to X`, which maps each $`x \in X` to $`x`.
+2. The function $`\operatorname{id}_Y : Y \to Y`, which maps each $`y \in Y` to $`y`.
 3. The left inverse property. For every $`x \in X`,
    $`\operatorname{id}_Y(\operatorname{id}_X(x)) = \operatorname{id}_Y(x) = x`.
 4. The right inverse property. For every $`y \in Y`,
@@ -102,8 +102,9 @@ example : X ≃ Y where
     rfl
   left_inv := by
     dsimp only [LeftInverse]
-    sorry
-
+    show ∀ (x : X), idY (idX x) = x
+    intro x
+    rfl
 end ZZ
 
 /-!
@@ -127,6 +128,7 @@ def NatToInt (n : ℕ) : ℤ :=
   if n % 2 = 0 then k else -k - 1
 
 /-!
+% denotes remainder on division
 We can compute with this function `NatToInt` using the `#eval` command:
 -/
 
@@ -156,9 +158,9 @@ the natural numbers from 0 to 9.
 -/
 
 def IntToNat (m : ℤ) : ℕ :=
-  if m ≥ 0 then (2 * m).toNat else sorry
+  if m ≥ 0 then (2 * m).toNat else (-2 *(m + 1) + 1).toNat
 
--- #eval (List.range 10).map (IntToNat ∘ NatToInt)
+#eval (List.range 10).map (IntToNat ∘ NatToInt)
 
 
 /-!
@@ -195,10 +197,19 @@ example : ℕ ≃ ℤ where
       grind
     · simp [h]
       dsimp [IntToNat]
-      sorry
+      grind
   right_inv := by
     dsimp [RightInverse, LeftInverse]
-    sorry
+    show ∀ (m : ℤ), NatToInt (IntToNat m) = m
+    intro m
+    dsimp [IntToNat]
+    by_cases h : m ≥ 0
+    · simp [h]
+      dsimp [NatToInt]
+      grind
+    · simp [h]
+      dsimp [NatToInt]
+      grind
 
 end NZ
 

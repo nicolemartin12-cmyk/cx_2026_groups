@@ -93,11 +93,8 @@ example (x y : G) (hx : x ∈ H) (hxy : x * y ∈ H) : y ∈ H := by
     · exact H.inv_mem hx
     · exact hxy
   have h2 : y = x⁻¹ * (x * y) := by
-    calc
-      y = 1 * y := by rw [← one_mul]
-      _ = (x⁻¹ * x) * y := by rw [← inv mul cancel]
-      _ = x⁻¹ * (x * y) := by rw [mul_assoc]
-
+    sorry
+  sorry
 end
 
 end cx_2026

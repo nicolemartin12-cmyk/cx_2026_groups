@@ -36,7 +36,11 @@ variable {G : Type*} [Group G] (H K : Subgroup G)
 
 public def subgroupIntersection : Subgroup G where
   carrier := {x | x ∈ H ∧ x ∈ K}
-  one_mem' := ⟨H.one_mem, K.one_mem⟩
+  one_mem' := by
+    change (1 ∈ H) ∧ (1 ∈ K)
+    constructor
+    · exact H.one_mem'
+    · exact K.one_mem'
   mul_mem' := by
     intro x y hx hy
     exact ⟨H.mul_mem hx.1 hy.1, K.mul_mem hx.2 hy.2⟩
