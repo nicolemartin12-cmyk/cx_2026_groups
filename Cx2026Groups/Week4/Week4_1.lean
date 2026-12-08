@@ -107,8 +107,8 @@ choose `y` in the first hole and prove `y ∈ S` in the second.
 
 def undo_left_translate (h : (g • S : Set G)) : S := by
   obtain ⟨x, hx⟩ := h
-  refine ⟨sorry , ?_⟩
-  sorry
+  refine ⟨g⁻¹ * x , ?_⟩
+  
 
 /-!
 ## Exercise 1.2

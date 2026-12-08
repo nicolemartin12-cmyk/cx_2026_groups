@@ -253,17 +253,22 @@ Complete the following definition of `EvenToInt`. This is meant to be the invers
 `IntToEven`. You are meant to provide `EvenToInt` with an element of `EvenInts`
 -/
 
-def EvenToInt : EvenInts → ℤ := fun ⟨y, _⟩ => sorry
+def EvenToInt : EvenInts → ℤ := fun ⟨y, _⟩ => y/2
 
 example : ℤ ≃ EvenInts where
   toFun := IntToEven
   invFun := EvenToInt
   left_inv := by
+    dsimp [LeftInverse, EvenToInt, IntToEven]
     -- Try some `dsimp`s to unfold the definitions.
     -- Then use the `grind` tactic to complete this part of the proof.
-    sorry
+    grind
   right_inv := by
-    sorry
+    dsimp [RightInverse, LeftInverse, EvenToInt, IntToEven]
+    intro x
+    have ⟨y, hy⟩ := x
+    simp only
+    
 
 end IntEven
 
